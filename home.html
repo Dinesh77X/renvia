@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Renvia | Fundraising</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f5f8ff;
+      min-height: 100vh;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      width: 100%;
+      background: linear-gradient(135deg, #0078ff, #00d4ff);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 25px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .profile img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid white;
+    }
+
+    #username {
+      font-weight: 600;
+      font-size: 1rem;
+      text-transform: capitalize;
+      text-shadow: 0 0 5px rgba(255,255,255,0.3);
+    }
+
+    #logoutBtn {
+      background: white;
+      color: #0078ff;
+      border: none;
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #logoutBtn:hover {
+      background: #e8f3ff;
+      transform: scale(1.05);
+    }
+
+    /* Story Section */
+    main {
+      max-width: 800px;
+      margin: 50px auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      padding: 40px 30px;
+      text-align: left;
+    }
+
+    main h2 {
+      text-align: center;
+      color: #0078ff;
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+
+    h3 {
+      color: #0078ff;
+      margin-top: 25px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #444;
+      margin-bottom: 12px;
+    }
+
+    ul {
+      margin-left: 20px;
+    }
+
+    .qr-section {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .qr-section img {
+      width: 180px;
+      border-radius: 12px;
+      border: 3px solid #0078ff;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+
+    .qr-section p {
+      color: #555;
+      margin-top: 10px;
+    }
+
+    /* Popup Modal */
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.4s ease, visibility 0.4s;
+    }
+
+    .popup-overlay.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .popup-box {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      width: 90%;
+      max-width: 450px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+      animation: popIn 0.4s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .popup-box h2 {
+      color: #0078ff;
+      margin-bottom: 10px;
+    }
+
+    .popup-box img {
+      width: 280px;
+      border-radius: 14px;
+      border: 3px solid #0078ff;
+      margin: 20px 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      transition: transform 0.3s ease;
+    }
+
+    .popup-box img:hover {
+      transform: scale(1.05);
+    }
+
+    .popup-box button {
+      background: linear-gradient(135deg, #0078ff, #00d4ff);
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .popup-box button:hover {
+      background: linear-gradient(135deg, #0060e6, #00b0ff);
+    }
+
+    @media (max-width: 600px) {
+      main {
+        margin: 30px 15px;
+        padding: 25px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">RENViA</div>
+    <div class="profile">
+      <img id="userPhoto" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="User">
+      <span id="username"></span>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <h2>🌍 My Story</h2>
+    <p>Hello, my name is <strong>Dinesh</strong>, and I’m raising funds to build my dream startup <strong>RenVia</strong> — a platform that helps local skilled and uneducated workers find real work opportunities directly from nearby people and businesses.</p>
+
+    <h3>💡 Why I’m Raising Funds</h3>
+    <p>Unlike other apps like LinkedIn or Apna, RenVia is a peer-to-peer (P2P) platform — where people can rent what they have and book what they need.</p>
+
+    <p><strong>For example:</strong></p>
+    <ul>
+      <li>A person who owns a tractor, excavator, or sound system can post their machine and rent it to nearby people.</li>
+      <li>A dancer, singer, or carpenter can post their skills and get hired for local functions or jobs.</li>
+      <li>Someone doing agricultural work can share their details so farmers can easily hire them — because nowadays, finding reliable agricultural workers is becoming very difficult.</li>
+    </ul>
+
+    <h3>🎁 Benefits for Donors</h3>
+    <p>When you support RenVia, you’re not just donating — you’re becoming a <strong>lifetime premium user</strong> of our platform. Here’s what you get:</p>
+    <ul>
+      <li>✅ <strong>Lifetime free platform fee</strong> — No extra charges when you rent or book any service.</li>
+      <li>⭐ <strong>Priority visibility</strong> — If you post an item like a tractor, truck, or excavator, or share your skill, your profile will appear at the <strong>top of search results</strong>.</li>
+      <li>🔥 <strong>Star reward system</strong> — Just like YouTube, our users will get “stars” for completed jobs. Donors will get up to <strong>100 stars</strong> per work done, while others get only 10 stars.</li>
+      <li>🔒 <strong>Exclusive future features</strong> — Since you’ve logged in using your Google account, your contribution will be recorded, and all premium benefits will automatically unlock when you log in to our upcoming RenVia Web App.</li>
+    </ul>
+
+    <p>By supporting today, you’re not just helping a project — you’re joining the future of India’s workforce platform. 🇮🇳</p>
+
+    <h3>🙏 How You Can Help</h3>
+    <p>I’m raising ₹30,000 to register my company and build the first version of the RenVia platform.</p>
+    <p>Your support — big or small — will help me take this first important step toward empowering India’s workforce and local entrepreneurs.</p>
+
+    <p>All updates and progress will be shared transparently on my official Telegram channel:<br>
+      👉 <a href="https://t.me/renvia11" target="_blank">t.me/renvia11</a>
+    </p>
+
+    <p><strong>Together, let’s make RenVia a platform where people can truly earn from what they already have. 🙏</strong></p>
+
+    <div class="qr-section">
+      <h3>Scan & Support</h3>
+      <img src="6080341212352154477.jpg" alt="QR Code">
+      <p>Scan this QR to contribute to RenVia’s mission 💙</p>
+    </div>
+  </main>
+
+  <!-- Popup Modal -->
+  <div class="popup-overlay" id="popup">
+    <div class="popup-box">
+      <h2>Support RenVia 🌍</h2>
+      <p>Help us raise ₹30,000 to register and launch RenVia — empowering local workers and small businesses.</p>
+      <img src="6080341212352154477.jpg" alt="QR Code">
+      <p>📱 Scan this QR to contribute 💙</p>
+      <button id="closePopup">Got It</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAaHO3f4tuLJLNivuoDkOsY6PNBynQNWno",
+      authDomain: "renvia-2150f.firebaseapp.com",
+      projectId: "renvia-2150f",
+      storageBucket: "renvia-2150f.appspot.com",
+      messagingSenderId: "1085930137529",
+      appId: "1:1085930137529:web:99f89108092201543f7868"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.href = "login.html";
+      } else {
+        document.getElementById("username").innerText = user.displayName || "User";
+        if (user.photoURL) {
+          document.getElementById("userPhoto").src = user.photoURL;
+        }
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+      window.location.href = "login.html";
+    });
+
+    // Popup Logic
+    const popup = document.getElementById("popup");
+    const closeBtn = document.getElementById("closePopup");
+
+    window.addEventListener("load", () => {
+      setTimeout(() => popup.classList.add("active"), 800);
+    });
+
+    closeBtn.addEventListener("click", () => {
+      popup.classList.remove("active");
+    });
+  </script>
+
+</body>
+</html>
